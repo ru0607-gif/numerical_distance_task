@@ -3,10 +3,9 @@
 This project examines the numerical distance effect using a numerical comparison task programmed in PsychoPy. Participants are presented with two single-digit numbers and asked to select the larger number as quickly and accurately as possible. The task compares reaction time and accuracy between small and large numerical distance conditions. An accompanying Python script summarizes and visualizes the behavioral data collected from four participants.
 
 ## Background
+Numerical magnitude processing refers to the ability to represent and compare numerical quantities. A well-established phenomenon that reflects this cognitive process is the numerical distance effect: people take longer to compare numbers that are numerically close (e.g., 3 and 4) than numbers that are farther apart (e.g., 2 and 8). This effect was first demonstrated by Moyer and Landauer (1967) and provides insight into how numerical magnitudes are mentally represented and processed.
 
-The numerical distance effect refers to the finding that people take longer to compare numbers that are numerically close (e.g., 3 and 4) than numbers that are farther apart (e.g., 2 and 8). This effect was first demonstrated by Moyer and Landauer (1967) and provides insight into how numerical magnitudes are mentally represented and processed.
-
-Understanding numerical magnitude processing is important because it is a fundamental component of mathematical cognition. This task examines how numerical distance influences the speed and accuracy of numerical comparisons.
+Understanding numerical magnitude processing is important because the ability to distinguish and compare numerical quantities is thought to support more complex mathematical skills, such as arithmetic and mathematical problem-solving. This ability is also important in everyday situations, such as comparing prices, quantities, or times. By examining how numerical distance influences reaction time and accuracy, this task provides a behavioral measure of the difficulty associated with comparing numerical magnitudes.
 
 **Reference**
 
@@ -32,7 +31,7 @@ Each participant completes two blocks:
 - Practice block: 8 trials (4 per condition)
 - Experimental block: 48 trials (24 per condition)
 
-Trial order is randomized separately within each block. The position of the larger number (left or right) is balanced across trials within each condition. The average numerical magnitude is matched across the two conditions.
+Trial information is loaded from `experiment/conditions.csv`, and trial order is randomized separately within each block. The position of the larger number (left or right) is balanced across trials within each condition. The average numerical magnitude is matched across the two conditions.
 
 ### Trial Sequence
 
@@ -48,7 +47,7 @@ During practice trials, participants receive feedback indicating whether their r
 - Left arrow: Select the number on the left.
 - Right arrow: Select the number on the right.
 - Enter: Continue to the next block or finish the task.
-- Escape: Exit the experiment.
+- Escape: Exit the experiment while saving any completed trials.
 
 Reaction time and response accuracy are recorded on each trial.
 
@@ -67,6 +66,8 @@ Reaction time and response accuracy are recorded on each trial.
 *Feedback is presented during practice trials only.*
 
 ## Installation
+
+First, clone this repository or download it by clicking **Code → Download ZIP** on GitHub and extracting the file. Keep the original folder structure. 
 
 This project was developed and tested using the following versions:
 
@@ -92,13 +93,11 @@ pip install -r requirements.txt
 
 ## How to Run the Experiment
 
-1. Clone or download this repository from GitHub.
-2. Keep the original folder structure.
-3. Open PsychoPy and switch to Coder view.
-4. Open `experiment/numerical_distance.py`.
-5. Click the Run button.
-6. Enter a unique participant ID and session number in the participant information dialog.
-7. Follow the on-screen instructions to complete the practice and experimental trials.
+1. Open PsychoPy and switch to Coder view.
+2. Open `experiment/numerical_distance.py`.
+3. Click the Run button.
+4. Enter a unique, anonymous participant ID and session number in the participant information dialog.
+5. Follow the on-screen instructions to complete the practice and experimental trials.
 
 Alternatively, from the project root directory, run:
 
@@ -174,7 +173,7 @@ Existing output files are automatically updated each time the analysis script is
 
 ## Results
 
-Data were collected from four participants, each completing 8 practice trials and 48 experimental trials.
+Data were collected from four participants, each completing 8 practice trials and 48 experimental trials. Of the 192 experimental trials, 14 (7.3%) were excluded from the reaction time analysis because of incorrect or missed responses. No additional trials were excluded based on the 150 ms cutoff, leaving 178 trials for the reaction time analysis.
 
 | Condition | Mean RT (ms) | SEM (ms) | Mean accuracy |
 |---|---|---|---|
@@ -193,7 +192,7 @@ Error bars represent ±1 SEM.
 
 ![Reaction Time Distribution](results/figures/rt_distribution.png)
 
-The distribution of reaction times was positively skewed, with most responses occurring between 400 and 500 ms. A smaller number of trials had longer reaction times, resulting in a right tail.
+The distribution of reaction times was positively skewed, with responses concentrated around 400–500 ms. A smaller number of trials had longer reaction times, resulting in a right tail.
 
 ### Limitations
 
